@@ -1,0 +1,31 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ke.havenways.konektbot.sample'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'ke.havenways.konektbot.sample'
+        minSdk 21
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+        // Your chat key: ./gradlew :sample:assembleDebug -PkonektbotKey=wk_…
+        buildConfigField 'String', 'KONEKTBOT_KEY', "\"${project.findProperty('konektbotKey') ?: 'wk_your_key_here'}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation project(':konektbot')
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="konektbot_ink">#FF18181B</color>
+    <color name="konektbot_page">#FFF4F4F5</color>
+
+    <style name="Konektbot.Chat" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/konektbot_page</item>
+        <item name="android:statusBarColor">@color/konektbot_ink</item>
+        <item name="android:colorAccent">@color/konektbot_ink</item>
+    </style>
+
+    <string name="konektbot_open_chat">Chat with us</string>
+    <string name="konektbot_offline">No internet. Tap to try again.</string>
+</resources>

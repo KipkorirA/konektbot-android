@@ -1,0 +1,1 @@
+-keep class ke.havenways.konektbot.** { public *; }
