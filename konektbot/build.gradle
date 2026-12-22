@@ -3,7 +3,7 @@ plugins {
     id 'maven-publish'
 }
 
-group = 'com.github.havenways'
+group = 'com.github.KipkorirA'
 version = '1.0.0'
 
 android {
