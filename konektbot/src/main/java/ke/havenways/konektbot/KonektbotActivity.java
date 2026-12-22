@@ -134,6 +134,15 @@ public class KonektbotActivity extends Activity {
         }
 
         @Override
+        public void onPageFinished(WebView view, String url) {
+            // The chat keeps its visitor in localStorage ({"token": ...}); Live now uses the same one.
+            view.evaluateJavascript("(function(){try{return (JSON.parse(localStorage.getItem('hkonekt_chat_"
+                    + Konektbot.key() + "')||'{}').token)||''}catch(e){return ''}})()", value -> {
+                if (value != null && value.length() > 2) Konektbot.rememberToken(value.replace("\"", ""));
+            });
+        }
+
+        @Override
         public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
             if (request.isForMainFrame()) offline.setVisibility(View.VISIBLE);
         }
